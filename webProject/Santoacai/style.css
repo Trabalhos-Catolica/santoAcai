@@ -49,16 +49,8 @@ ul { list-style: none; }
 .nav a:hover { color: var(--rosa); }
 .nav-icons { display: flex; align-items: center; gap: 22px; height: 100%; }
 .nav-icons svg { width: 20px; height: 20px; stroke: var(--branco); fill: none; stroke-width: 1.8; }
+.nav-icons > a { display: flex; align-items: center; justify-content: center; }
 .nav-cart { position: relative; height: 85px; display: flex; align-items: center; }
-.nav-cart::after {
-  content: "";
-  position: absolute;
-  bottom: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 32px; height: 10px;
-  background: var(--magenta);
-  border-radius: 8px 8px 0 0;
-}
 
 .carrinho { padding: 48px 0 80px; }
 
@@ -186,6 +178,11 @@ ul { list-style: none; }
 }
 .btn-finalizar:hover { filter: brightness(1.08); }
 .btn-finalizar:active { transform: scale(.98); }
+.btn-finalizar:disabled {
+  background: var(--borda);
+  color: var(--texto-suave);
+  cursor: not-allowed;
+}
 
 .info {
   display: flex; gap: 14px; align-items: center;
