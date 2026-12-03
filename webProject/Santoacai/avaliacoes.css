@@ -600,3 +600,35 @@
   .review-dialog form { padding: 24px 20px; }
   .page-reviews .footer-grid { grid-template-columns: 1fr; }
 }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.header {
+  background: var(--roxo-escuro);
+  height: 85px;
+}
+.header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  padding: 0 64px;
+}
+.logo { display: inline-flex; align-items: center; }
+.logo img { display: block; height: 56px; width: auto; }
+.nav { display: flex; align-items: center; gap: 40px; }
+.nav a {
+  color: var(--branco);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav a:hover { color: var(--rosa); }
+.menu-action { display: none; }
+.nav-icons { display: flex; align-items: center; gap: 22px; height: 100%; }
+.nav-icons svg { width: 20px; height: 20px; stroke: var(--branco); fill: none; stroke-width: 1.8; }
+.nav-icons > a { display: flex; align-items: center; justify-content: center; }
+.nav-cart { position: relative; height: 85px; display: flex; align-items: center; }
+.menu-toggle { display: none; }
+.carrinho { padding: 48px 0 80px; }
