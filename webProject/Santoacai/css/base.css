@@ -1,0 +1,145 @@
+/* =========================================================
+   Santo Açaí — Base (variáveis, reset e utilitários globais)
+   Compartilhado por todas as páginas e componentes.
+   ========================================================= */
+
+/* ---------- Variáveis ---------- */
+:root {
+  --purple-dark: #20002e;
+  --purple: #4b006e;
+  --magenta: #e91e63;
+  --magenta-dark: #d1175a;
+  --pink: #fce0e9;
+  --pink-strong: #fac5d8;
+  --white: #fffdff;
+  --text: #2a1033;
+  --text-soft: #3a2542;
+  --radius: 14px;
+  --shadow-soft: 0 10px 26px rgba(75, 0, 110, .10);
+  --shadow-lift: 0 18px 36px rgba(75, 0, 110, .18);
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(20px, 8.3vw, 119px);
+  --header-h: 82px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+::selection { background: var(--magenta); color: #fff; }
+
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* ondas decorativas não levam contorno */
+.wave, .wave path, .hero__waves, .hero__waves path, .delivery__waves, .delivery__waves path { stroke: none; }
+
+:focus-visible { outline: 3px solid var(--pink-strong); outline-offset: 3px; border-radius: 6px; }
+
+/* Componentes customizados se comportam como blocos */
+site-header, site-footer { display: block; }
+
+/* ---------- Utilitários ---------- */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: var(--magenta);
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .6;
+}
+
+.section-title {
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--purple);
+  margin-bottom: 16px;
+}
+.section-title em { font-style: normal; font-weight: 700; color: var(--magenta); }
+
+.section-text {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f12b72 0%, #d6155a 100%);
+  box-shadow: 0 8px 18px rgba(233, 30, 99, .28), inset 0 1px 0 rgba(255, 255, 255, .25);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn::after {
+  content: "→";
+  font-weight: 700;
+  transform: translateX(-4px);
+  opacity: 0;
+  width: 0;
+  transition: transform .2s ease, opacity .2s ease, width .2s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(233, 30, 99, .38), inset 0 1px 0 rgba(255, 255, 255, .25); filter: brightness(1.05); }
+.btn:hover::after { transform: none; opacity: 1; width: 1em; }
+.btn:active { transform: translateY(0); }
+.btn--block { display: flex; width: 100%; max-width: 363px; }
+.btn--sm { height: 40px; font-size: 13px; border-radius: 10px; }
+
+.wave {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  pointer-events: none;
+}
+.wave--top { top: -199px; }
+.wave--pink path { fill: var(--pink); }
+.wave--purple path { fill: var(--purple); }
+
+/* Animação de entrada (ativada pelo js/script.js) */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
