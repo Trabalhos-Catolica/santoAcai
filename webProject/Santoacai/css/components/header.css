@@ -136,7 +136,7 @@
   }
 
   .header .nav {
-    display: none;
+    display: none !important;
     position: absolute;
     top: 100%;
     right: 16px;
@@ -152,7 +152,7 @@
 
   .header .nav.is-open,
   .header .nav.aberto {
-    display: flex;
+    display: flex !important;
   }
 
   .header .nav a {
