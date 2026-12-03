@@ -1,83 +1,52 @@
-const taxaEntrega = 4.20;
-const fmt = v => 'R$' + v.toFixed(2).replace('.', ',');
-const fmtItem = v => 'R$ ' + v.toFixed(2).replace('.', ',');
-
-const menuToggle = document.querySelector('.menu-toggle');
-const navigation = document.getElementById('primary-navigation');
-
-if (menuToggle && navigation) {
-  const closeMenu = () => {
-    navigation.classList.remove('is-open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menu');
-  };
-
-  menuToggle.addEventListener('click', () => {
-    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-    navigation.classList.toggle('is-open', !isOpen);
-    menuToggle.setAttribute('aria-expanded', String(!isOpen));
-    menuToggle.setAttribute('aria-label', isOpen ? 'Abrir menu' : 'Fechar menu');
-  });
-
-  navigation.addEventListener('click', event => {
-    if (event.target.closest('a')) closeMenu();
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeMenu();
-  });
-}
-
-function atualizar() {
-  const itens = document.querySelectorAll('.item');
-  const resumo = document.getElementById('resumo-itens');
-  resumo.innerHTML = '';
-  let subtotal = 0;
-
-  itens.forEach(item => {
-    const preco = parseFloat(item.dataset.preco);
-    const qtd = parseInt(item.querySelector('.num').textContent, 10);
-    const nome = item.querySelector('h3').textContent;
-    const totalItem = preco * qtd;
-    subtotal += totalItem;
-
-    item.querySelector('.preco').textContent = fmtItem(totalItem);
-
-    const linha = document.createElement('div');
-    linha.className = 'linha';
-    linha.innerHTML = `<span>${nome} (500ml)${qtd > 1 ? ' x' + qtd : ''}</span><span>${fmt(totalItem)}</span>`;
-    resumo.appendChild(linha);
-  });
-
-  const vazio = itens.length === 0;
-  document.getElementById('vazio').classList.toggle('ativo', vazio);
-  document.getElementById('finalizar').disabled = vazio;
-
-  const taxa = vazio ? 0 : taxaEntrega;
-  document.getElementById('subtotal').textContent = fmt(subtotal);
-  document.getElementById('taxa').textContent = fmt(taxa);
-  document.getElementById('total').textContent = fmt(subtotal + taxa);
-}
-
-document.getElementById('lista-itens').addEventListener('click', e => {
-  const item = e.target.closest('.item');
-  if (!item) return;
-  const num = item.querySelector('.num');
-
-  if (e.target.closest('.mais')) {
-    num.textContent = parseInt(num.textContent, 10) + 1;
-  } else if (e.target.closest('.menos')) {
-    num.textContent = Math.max(1, parseInt(num.textContent, 10) - 1);
-  } else if (e.target.closest('.btn-remover')) {
-    item.remove();
-  } else {
-    return;
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+menu.addEventListener('click', () => {
+  const aberto = nav.classList.toggle('aberto');
+  menu.setAttribute('aria-expanded', String(aberto));
+  menu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+});
+const form = document.querySelector('.formulario-cadastro');
+const senha = document.querySelector('#senha');
+const confirmar = document.querySelector('#confirmar-senha');
+if (form && senha && confirmar) {
+  function validarSenha() {
+    confirmar.setCustomValidity(senha.value === confirmar.value ? '' : 'As senhas precisam ser iguais.');
   }
-  atualizar();
-});
+  senha.addEventListener('input', validarSenha);
+  confirmar.addEventListener('input', validarSenha);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    validarSenha();
+    if (form.reportValidity()) alert('Formulário validado. O cadastro ainda não está conectado a um servidor.');
+  });
+} else if (form && form.classList.contains('formulario-login')) {
+  const mensagem = document.querySelector('.mensagem-login');
+  function informar(texto) {
+    mensagem.textContent = texto;
+    mensagem.hidden = false;
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    informar('Login ainda não conectado a um servidor.');
+  });
+  document.querySelector('#recuperar-senha').addEventListener('click', event => {
+    event.preventDefault();
+    informar('Recuperação de senha ainda não configurada.');
+  });
+}
+document.querySelectorAll('.cadastro-social button').forEach(botao => botao.addEventListener('click', () => alert('Integração de login social ainda não configurada.')));
 
-document.getElementById('finalizar').addEventListener('click', () => {
-  window.location.href = 'checkout.html';
+// Fecha o menu mobile ao selecionar um link ou pressionar Escape.
+function fecharMenu() {
+  nav.classList.remove('aberto');
+  menu.setAttribute('aria-expanded', 'false');
+  menu.setAttribute('aria-label', 'Abrir menu');
+}
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', fecharMenu));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('aberto')) {
+    fecharMenu();
+    menu.focus();
+  }
 });
-
-atualizar();
+window.matchMedia('(max-width: 700px)').addEventListener('change', fecharMenu);
