@@ -2,6 +2,9 @@
   max-width: 1440px;
   margin: 0 auto;
   overflow-x: clip;
+  --roxo-escuro: #4B006E;
+  --rosa: #F8BBD0;
+  --branco: #FFFDFF;
   --about-dark: #20002e;
   --about-purple: #4b006e;
   --about-pink: #e91e63;
@@ -10,52 +13,35 @@
 }
 
 .page-about .header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  background: var(--roxo-escuro);
   height: 85px;
-  background: var(--about-dark);
 }
 
 .page-about .header .container {
   max-width: 1440px;
-  padding: 0 max(24px, calc((100% - 1200px) / 2));
-  justify-content: initial;
+  height: 100%;
+  padding: 0 64px;
+  justify-content: space-between;
 }
 
 .page-about .header .logo img {
-  width: 73px;
-  height: 69px;
-  object-fit: contain;
+  width: auto;
+  height: 56px;
 }
 
 .page-about .nav {
-  flex: 1;
-  justify-content: flex-end;
-  gap: 48px;
+  flex: initial;
+  justify-content: initial;
+  gap: 40px;
 }
 
 .page-about .nav a {
-  position: relative;
-  font-size: 16px;
-}
-
-.page-about .nav a[aria-current="page"]::after {
-  position: absolute;
-  right: 0;
-  bottom: -31px;
-  left: 0;
-  width: 85px;
-  height: 16px;
-  margin: auto;
-  border-radius: 16px 16px 0 0;
-  background: var(--about-pink);
-  content: "";
+  font-size: 13px;
 }
 
 .page-about .nav-icons {
-  margin-left: 40px;
-  gap: 40px;
+  margin-left: 0;
+  gap: 22px;
 }
 
 .about-container {
@@ -295,24 +281,71 @@
     padding-right: 24px;
     padding-left: 24px;
   }
+  .page-about .header .container { padding: 0 24px; }
   .story-grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
   }
   .story-photo { height: 360px; }
   .about-hero-art { right: 24px; }
-  .page-about .nav-icons { margin-left: 24px; }
 }
 
 @media (max-width: 720px) {
+  .page-about .header {
+    position: relative;
+    z-index: 2;
+  }
+  .page-about .header .container { padding: 0 16px; }
+  .page-about .header .logo img { height: 48px; }
   .page-about .nav-icons { display: none; }
+  .page-about .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--branco);
+  }
+  .page-about .menu-toggle svg {
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .page-about .menu-toggle:focus-visible {
+    outline: 2px solid var(--rosa);
+    outline-offset: 3px;
+  }
   .page-about .nav {
+    display: none;
     position: absolute;
+    top: 100%;
     right: 0;
     left: 0;
     flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 24px 16px;
+    background: var(--roxo-escuro);
+    box-shadow: 0 8px 12px rgba(42, 10, 69, .18);
   }
-  .page-about .nav a[aria-current="page"]::after { display: none; }
+  .page-about .nav.is-open { display: flex; }
+  .page-about .nav a { padding: 12px 0; }
+  .page-about .nav .menu-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .page-about .menu-action svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--branco);
+    fill: none;
+    stroke-width: 1.8;
+  }
   .about-hero { height: 440px; }
   .about-hero-inner {
     top: 24px;
@@ -352,3 +385,34 @@
   }
   .page-about .footer-grid { grid-template-columns: 1fr; }
 }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.header {
+  background: var(--roxo-escuro);
+  height: 85px;
+}
+.header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  padding: 0 64px;
+}
+.logo { display: inline-flex; align-items: center; }
+.logo img { display: block; height: 56px; width: auto; }
+.nav { display: flex; align-items: center; gap: 40px; }
+.nav a {
+  color: var(--branco);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav a:hover { color: var(--rosa); }
+.menu-action { display: none; }
+.nav-icons { display: flex; align-items: center; gap: 22px; height: 100%; }
+.nav-icons svg { width: 20px; height: 20px; stroke: var(--branco); fill: none; stroke-width: 1.8; }
+.nav-icons > a { display: flex; align-items: center; justify-content: center; }
+.nav-cart { position: relative; height: 85px; display: flex; align-items: center; }
+.menu-toggle { display: none; }
+.carrinho { padding: 48px 0 80px; }
