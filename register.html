@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro | Santo Açaí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/components/header.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="img/logo.png" alt="Santo Açaí"></a>
+
+      <nav class="nav" id="primary-navigation" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="sobre.html">Sobre nós</a>
+        <a href="avaliacoes.html">Avaliações</a>
+        <a href="login.html" class="menu-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+          Minha conta
+        </a>
+        <a href="carrinho.html" class="menu-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+          Carrinho
+        </a>
+      </nav>
+
+      <div class="nav-icons">
+        <a href="login.html" aria-label="Minha conta">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </a>
+        <a href="carrinho.html" class="nav-cart" aria-label="Carrinho">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>
+        </a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-navigation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ÁREA PRINCIPAL -->
+  <main>
+
+    <section class="secao-cadastro">
+      <!-- Ondas vetoriais desenhadas no próprio HTML -->
+      <svg class="ondas" viewBox="0 0 804 480" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="804" height="480" fill="#fbe0eb" />
+        <path fill="#e91863" d="M0 0H804V60C650 4 575 -5 445 22S190 78 0 10Z" />
+        <path fill="#4b006e"
+          d="M0 147C125 66 190 44 310 77S430 94 510 70S690 42 804 53V235C730 325 690 395 585 384S435 275 340 279S115 306 0 357Z" />
+        <path fill="#e91863" d="M0 359C120 431 178 451 300 395S460 290 550 312S720 330 804 384V480H0Z" />
+
+      </svg>
+      <!-- Onda frontal: cobre a base do copo -->
+      <svg class="onda-frontal" viewBox="0 0 804 480" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#21032f" d="M0 423C145 462 188 448 290 407S405 355 490 408S670 466 804 444V480H0Z" />
+      </svg>
+
+      <!-- Banner exclusivo para mobile -->
+      <div class="banner-mobile">
+        <img class="banner-logo" src="assets/logo.png" alt="Santo Açaí">
+        <img class="banner-acai" src="assets/acai.png" alt="Açaí com morangos">
+        <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#e91863" d="M0 16 Q65 35 135 10 T270 20 T400 8 V40 H0Z" />
+        </svg>
+      </div>
+      <!-- IMAGEM DO AÇAÍ -->
+      <div class="imagem-acai">
+
+        <img src="assets/acai.png" alt="Açaí com morangos">
+
+      </div>
+
+
+      <!-- FORMULÁRIO DE CADASTRO -->
+      <div class="container-formulario">
+
+        <form class="formulario-cadastro">
+
+          <h1>Crie sua conta</h1>
+
+          <p class="descricao">
+            É rapidinho! Assim você pode fazer pedidos,
+            acompanhar suas compras e muito mais.
+          </p>
+
+
+          <!-- NOME -->
+          <div class="campo">
+
+            <svg class="campo-icone" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7" r="4" />
+              <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+            </svg>
+            <label for="nome">Nome completo</label>
+
+            <input type="text" id="nome" name="nome" placeholder="Nome completo" required>
+
+          </div>
+
+
+          <!-- EMAIL -->
+          <div class="campo">
+
+            <svg class="campo-icone" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 6 9 7 9-7" />
+            </svg>
+            <label for="email">E-mail</label>
+
+            <input type="email" id="email" name="email" placeholder="E-mail" required>
+
+          </div>
+
+
+          <!-- TELEFONE -->
+          <div class="campo">
+
+            <svg class="campo-icone" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2" />
+              <path d="M11 18h2" />
+            </svg>
+            <label for="telefone">Telefone</label>
+
+            <input type="tel" id="telefone" name="telefone" placeholder="Telefone" required>
+
+          </div>
+
+
+          <!-- SENHA -->
+          <div class="campo">
+
+            <svg class="campo-icone" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+            </svg>
+            <label for="senha">Senha</label>
+
+            <input type="password" id="senha" name="senha" placeholder="Senha" required>
+
+          </div>
+
+
+          <!-- CONFIRMAR SENHA -->
+          <div class="campo">
+
+            <svg class="campo-icone" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+            </svg>
+            <label for="confirmar-senha">Confirmar sua senha</label>
+
+            <input type="password" id="confirmar-senha" name="confirmar-senha" placeholder="Confirme sua senha"
+              required>
+
+          </div>
+
+
+          <!-- BOTÃO CADASTRAR -->
+          <button type="submit" class="botao-cadastrar">
+            Cadastrar
+          </button>
+
+
+          <!-- DIVISOR -->
+          <div class="divisor">
+            <span></span>
+            <p>ou</p>
+            <span></span>
+          </div>
+
+
+          <!-- CADASTRO COM GOOGLE E APPLE -->
+          <div class="cadastro-social">
+
+            <button type="button" class="botao-google">
+              <img src="assets/google.png" alt="">
+              Continuar com Google
+            </button>
+
+            <button type="button" class="botao-apple">
+              <img src="assets/apple.png" alt="">
+              Continuar com Apple
+            </button>
+
+          </div>
+
+
+          <!-- TERMOS -->
+          <div class="termos">
+
+            <input type="checkbox" id="aceitar-termos" name="aceitar-termos" required>
+
+            <label for="aceitar-termos">
+              Li e aceito os
+              <a href="#">Termos de Uso</a>
+              e a
+              <a href="#">Política de Privacidade</a>.
+            </label>
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <svg class="ondas-mobile-rodape" viewBox="0 0 400 75" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#e91863" d="M0 20 Q65 -8 130 25 T255 33 T400 23 V75 H0Z" />
+        <path fill="#21032f" d="M0 46 Q65 5 130 35 T255 51 T400 14 V75 H0Z" />
+      </svg>
+    </section>
+
+  </main>
+
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a href="index.html" class="logo"><img src="assets/logo.png" alt="Santo Açaí"></a>
+          <strong>Seu açaí, do seu jeito.</strong>
+          <p>Açaí feito com carinho e entregue até você.</p>
+          <div class="social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+              </svg></a>
+            <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24">
+                <path d="M4 20l1.5-4.5A8 8 0 1 1 9 19z" />
+              </svg></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Produtos</h5>
+          <ul>
+            <li><a href="produtos.html">Cardápio</a></li>
+            <li><a href="montar.html">Monte seu açaí</a></li>
+            <li><a href="produtos.html#acai">Açaí</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Institucional</h5>
+          <ul>
+            <li><a href="sobre.html">Sobre nós</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="faq.html">Perguntas frequentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col contato">
+          <h5>Contato</h5>
+          <ul>
+            <li><svg viewBox="0 0 24 24">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+              </svg>(47) 93599-9999</li>
+            <li><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>@santoacai</li>
+            <li><svg viewBox="0 0 24 24">
+                <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg><span>Área de entrega<small>Consulte sua região</small></span></li>
+            <li><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg><span>Horário de funcionamento<small>Todos os dias, 14h às 23h</small></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Santo Açaí. Todos os direitos reservados.</span>
+        <nav>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Política de Privacidade</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/components/site-header.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
